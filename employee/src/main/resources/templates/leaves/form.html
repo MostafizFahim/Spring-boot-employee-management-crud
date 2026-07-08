@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content})}">
+<head><title>Leave Form</title></head>
+<body>
+
+<div th:fragment="content">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0" th:text="${pageTitle}">Leave Form</h5>
+                </div>
+                <div class="card-body">
+
+                    <!-- ADD FORM -->
+                    <form th:if="${leave.id == null}"
+                          th:action="@{/leaves/save}"
+                          th:object="${leave}"
+                          method="post">
+
+
+                        <!-- Employee dropdown — ADMIN only -->
+                        <div class="mb-3" th:if="${employees != null}">
+                            <label class="form-label fw-bold">Employee</label>
+                            <select th:field="*{employeeId}" class="form-select">
+                                <option value="">-- Select Employee --</option>
+                                <option th:each="emp : ${employees}"
+                                        th:value="${emp.id}"
+                                        th:text="${emp.name}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Leave Type -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Leave Type</label>
+                            <select th:field="*{type}"
+                                    class="form-select"
+                                    th:classappend="${#fields.hasErrors('type')} ? ' is-invalid'">
+                                <option value="">-- Select Type --</option>
+                                <option th:each="t : ${leaveTypes}"
+                                        th:value="${t}"
+                                        th:text="${t}">
+                                </option>
+                            </select>
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('type')}"
+                                 th:errors="*{type}">
+                            </div>
+                        </div>
+
+                        <!-- Start Date -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Start Date</label>
+                            <input type="date"
+                                   th:field="*{startDate}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('startDate')} ? ' is-invalid'">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('startDate')}"
+                                 th:errors="*{startDate}">
+                            </div>
+                        </div>
+
+                        <!-- End Date -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">End Date</label>
+                            <input type="date"
+                                   th:field="*{endDate}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('endDate')} ? ' is-invalid'">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('endDate')}"
+                                 th:errors="*{endDate}">
+                            </div>
+                        </div>
+
+                        <!-- Reason -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Reason</label>
+                            <textarea th:field="*{reason}"
+                                      class="form-control"
+                                      rows="3"
+                                      th:classappend="${#fields.hasErrors('reason')} ? ' is-invalid'"
+                                      placeholder="Reason for leave..."></textarea>
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('reason')}"
+                                 th:errors="*{reason}">
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Submit
+                            </button>
+                            <a th:href="@{/leaves}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                    <!-- EDIT FORM -->
+                    <form th:unless="${leave.id == null}"
+                          th:action="@{/leaves/update/{id}(id=${leave.id})}"
+                          th:object="${leave}"
+                          method="post">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <!-- Employee dropdown — ADMIN only -->
+                        <div class="mb-3" th:if="${employees != null}">
+                            <label class="form-label fw-bold">Employee</label>
+                            <select th:field="*{employeeId}" class="form-select">
+                                <option value="">-- Select Employee --</option>
+                                <option th:each="emp : ${employees}"
+                                        th:value="${emp.id}"
+                                        th:text="${emp.name}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Leave Type -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Leave Type</label>
+                            <select th:field="*{type}" class="form-select">
+                                <option value="">-- Select Type --</option>
+                                <option th:each="t : ${leaveTypes}"
+                                        th:value="${t}"
+                                        th:text="${t}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Start Date -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Start Date</label>
+                            <input type="date"
+                                   th:field="*{startDate}"
+                                   class="form-control">
+                        </div>
+
+                        <!-- End Date -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">End Date</label>
+                            <input type="date"
+                                   th:field="*{endDate}"
+                                   class="form-control">
+                        </div>
+
+                        <!-- Reason -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Reason</label>
+                            <textarea th:field="*{reason}"
+                                      class="form-control"
+                                      rows="3"></textarea>
+                        </div>
+
+                        <!-- Status — only visible on edit -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Status</label>
+                            <select th:field="*{status}" class="form-select">
+                                <option th:each="s : ${leaveStatuses}"
+                                        th:value="${s}"
+                                        th:text="${s}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-pencil-square"></i> Update
+                            </button>
+                            <a th:href="@{/leaves}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

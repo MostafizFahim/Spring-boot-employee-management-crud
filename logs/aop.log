@@ -1,0 +1,86 @@
+2026-07-08 11:03:28 [INFO ] - Starting EmployeeApplication using Java 21.0.11 with PID 20728 (D:\IdeaProjects\employee\employee\target\classes started by mosta in D:\IdeaProjects\employee)
+2026-07-08 11:03:28 [DEBUG] - Running with Spring Boot v4.1.0, Spring v7.0.8
+2026-07-08 11:03:28 [INFO ] - No active profile set, falling back to 1 default profile: "default"
+2026-07-08 11:03:39 [INFO ] - Started EmployeeApplication in 12.228 seconds (process running for 17.209)
+2026-07-08 11:03:55 [INFO ] - >>> [AuthController.loginPage]
+2026-07-08 11:03:56 [INFO ] - >>> [AuthController.loginPage]
+2026-07-08 11:04:06 [INFO ] - >>> [CustomUserDetailsService.loadUserByUsername]
+2026-07-08 11:04:06 [INFO ] - ⏱  [CustomUserDetailsService.loadUserByUsername] — 367 ms
+2026-07-08 11:04:06 [INFO ] - >>> [DashboardController.dashboard]
+2026-07-08 11:04:06 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:04:07 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 28 ms
+2026-07-08 11:04:07 [INFO ] - >>> [EmployeeService.getAllEmployees]
+2026-07-08 11:04:07 [INFO ] - ⏱  [EmployeeService.getAllEmployees] — 12 ms
+2026-07-08 11:04:07 [INFO ] - >>> [LeaveRequestService.getLeaveRequestsByStatus]
+2026-07-08 11:04:07 [INFO ] - ⏱  [LeaveRequestService.getLeaveRequestsByStatus] — 26 ms
+2026-07-08 11:04:10 [INFO ] - >>> [DepartmentController.listDepartments]
+2026-07-08 11:04:10 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:04:10 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 0 ms
+2026-07-08 11:04:13 [INFO ] - >>> [DepartmentController.showEditForm]
+2026-07-08 11:04:13 [INFO ] - >>> [DepartmentService.getDepartmentById]
+2026-07-08 11:04:13 [INFO ] - ⏱  [DepartmentService.getDepartmentById] — 20 ms
+2026-07-08 11:04:18 [INFO ] - >>> [DepartmentController.listDepartments]
+2026-07-08 11:04:18 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:04:18 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 4 ms
+2026-07-08 11:04:21 [INFO ] - >>> [EmployeeController.listEmployees]
+2026-07-08 11:04:21 [INFO ] - >>> [EmployeeService.getAllEmployees]
+2026-07-08 11:04:21 [INFO ] - ⏱  [EmployeeService.getAllEmployees] — 3 ms
+2026-07-08 11:04:23 [INFO ] - >>> [EmployeeController.showEditForm]
+2026-07-08 11:04:23 [INFO ] - >>> [EmployeeService.getEmployeeById]
+2026-07-08 11:04:23 [INFO ] - ⏱  [EmployeeService.getEmployeeById] — 17 ms
+2026-07-08 11:04:23 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:04:23 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 0 ms
+2026-07-08 11:09:56 [INFO ] - Starting EmployeeApplication using Java 21.0.11 with PID 5032 (D:\IdeaProjects\employee\employee\target\classes started by mosta in D:\IdeaProjects\employee)
+2026-07-08 11:09:56 [DEBUG] - Running with Spring Boot v4.1.0, Spring v7.0.8
+2026-07-08 11:09:56 [INFO ] - No active profile set, falling back to 1 default profile: "default"
+2026-07-08 11:10:04 [INFO ] - Started EmployeeApplication in 7.622 seconds (process running for 8.697)
+2026-07-08 11:10:21 [INFO ] - >>> [HomeController.home]
+2026-07-08 11:10:21 [INFO ] - >>> [DashboardController.dashboard]
+2026-07-08 11:10:21 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:10:22 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 200 ms
+2026-07-08 11:10:22 [INFO ] - >>> [EmployeeService.getAllEmployees]
+2026-07-08 11:10:22 [INFO ] - ⏱  [EmployeeService.getAllEmployees] — 3 ms
+2026-07-08 11:10:22 [INFO ] - >>> [LeaveRequestService.getLeaveRequestsByStatus]
+2026-07-08 11:10:22 [INFO ] - ⏱  [LeaveRequestService.getLeaveRequestsByStatus] — 102 ms
+2026-07-08 11:10:27 [INFO ] - >>> [EmployeeController.listEmployees]
+2026-07-08 11:10:27 [INFO ] - >>> [EmployeeService.getAllEmployees]
+2026-07-08 11:10:27 [INFO ] - ⏱  [EmployeeService.getAllEmployees] — 4 ms
+2026-07-08 11:10:28 [INFO ] - >>> [EmployeeController.showEditForm]
+2026-07-08 11:10:28 [INFO ] - >>> [EmployeeService.getEmployeeById]
+2026-07-08 11:10:28 [INFO ] - ⏱  [EmployeeService.getEmployeeById] — 0 ms
+2026-07-08 11:10:28 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:10:28 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 0 ms
+2026-07-08 11:10:38 [INFO ] - >>> [EmployeeController.updateEmployee]
+2026-07-08 11:10:38 [INFO ] - >>> [EmployeeService.updateEmployee]
+2026-07-08 11:10:38 [INFO ] - >>> [DepartmentService.getDepartmentEntityById]
+2026-07-08 11:10:38 [INFO ] - ⏱  [DepartmentService.getDepartmentEntityById] — 0 ms
+2026-07-08 11:10:38 [INFO ] - ⏱  [EmployeeService.updateEmployee] — 4 ms
+2026-07-08 11:10:38 [INFO ] - >>> [EmployeeController.listEmployees]
+2026-07-08 11:10:38 [INFO ] - >>> [EmployeeService.getAllEmployees]
+2026-07-08 11:10:38 [INFO ] - ⏱  [EmployeeService.getAllEmployees] — 14 ms
+2026-07-08 11:10:43 [INFO ] - >>> [EmployeeController.showAddForm]
+2026-07-08 11:10:43 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:10:43 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 0 ms
+2026-07-08 11:10:46 [INFO ] - >>> [EmployeeController.listEmployees]
+2026-07-08 11:10:46 [INFO ] - >>> [EmployeeService.getAllEmployees]
+2026-07-08 11:10:46 [INFO ] - ⏱  [EmployeeService.getAllEmployees] — 6 ms
+2026-07-08 11:10:51 [INFO ] - >>> [LeaveRequestController.listLeaveRequests]
+2026-07-08 11:10:51 [INFO ] - >>> [LeaveRequestService.getAllLeaveRequests]
+2026-07-08 11:10:51 [INFO ] - ⏱  [LeaveRequestService.getAllLeaveRequests] — 18 ms
+2026-07-08 11:10:54 [INFO ] - >>> [LeaveRequestController.myLeaves]
+2026-07-08 11:10:54 [INFO ] - >>> [LeaveRequestService.getMyLeaveRequests]
+2026-07-08 11:10:54 [INFO ] - ⏱  [LeaveRequestService.getMyLeaveRequests] — 32 ms
+2026-07-08 11:10:55 [INFO ] - >>> [DashboardController.myProfile]
+2026-07-08 11:10:55 [INFO ] - >>> [UserService.getCurrentUserProfile]
+2026-07-08 11:10:55 [INFO ] - ⏱  [UserService.getCurrentUserProfile] — 4 ms
+2026-07-08 11:10:57 [INFO ] - >>> [DepartmentController.listDepartments]
+2026-07-08 11:10:57 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:10:57 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 2 ms
+2026-07-08 11:11:00 [INFO ] - >>> [DashboardController.dashboard]
+2026-07-08 11:11:00 [INFO ] - >>> [DepartmentService.getAllDepartments]
+2026-07-08 11:11:00 [INFO ] - ⏱  [DepartmentService.getAllDepartments] — 3 ms
+2026-07-08 11:11:00 [INFO ] - >>> [EmployeeService.getAllEmployees]
+2026-07-08 11:11:00 [INFO ] - ⏱  [EmployeeService.getAllEmployees] — 5 ms
+2026-07-08 11:11:00 [INFO ] - >>> [LeaveRequestService.getLeaveRequestsByStatus]
+2026-07-08 11:11:00 [INFO ] - ⏱  [LeaveRequestService.getLeaveRequestsByStatus] — 0 ms
+2026-07-08 11:11:02 [INFO ] - >>> [AuthController.loginPage]

@@ -1,0 +1,4 @@
+2026-06-28 13:27:37 [INFO ] - Starting EmployeeApplicationTests using Java 21.0.11 with PID 15664 (started by mosta in D:\IdeaProjects\employee\employee)
+2026-06-28 13:27:37 [DEBUG] - Running with Spring Boot v4.1.0, Spring v7.0.8
+2026-06-28 13:27:37 [INFO ] - No active profile set, falling back to 1 default profile: "default"
+2026-06-28 13:27:45 [INFO ] - Started EmployeeApplicationTests in 7.981 seconds (process running for 15.481)

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content})}">
+<head><title>Employee Form</title></head>
+<body>
+
+<div th:fragment="content">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0" th:text="${pageTitle}">Employee Form</h5>
+                </div>
+                <div class="card-body">
+
+                    <!-- ADD FORM -->
+                    <form th:if="${employee.id == null}"
+                          th:action="@{/employees/save}"
+                          th:object="${employee}"
+                          method="post">
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text"
+                                   th:field="*{name}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'"
+                                   placeholder="e.g. John Doe">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('name')}"
+                                 th:errors="*{name}">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email"
+                                   th:field="*{email}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+                                   placeholder="e.g. john@example.com">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('email')}"
+                                 th:errors="*{email}">
+                            </div>
+                        </div>
+
+                        <!-- Salary -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Salary</label>
+                            <input type="number"
+                                   th:field="*{salary}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('salary')} ? ' is-invalid'"
+                                   placeholder="e.g. 50000">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('salary')}"
+                                 th:errors="*{salary}">
+                            </div>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Role</label>
+                            <select th:field="*{role}"
+                                    class="form-select"
+                                    th:classappend="${#fields.hasErrors('role')} ? ' is-invalid'">
+                                <option value="">-- Select Role --</option>
+                                <option th:each="r : ${roles}"
+                                        th:value="${r}"
+                                        th:text="${r}">
+                                </option>
+                            </select>
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('role')}"
+                                 th:errors="*{role}">
+                            </div>
+                        </div>
+
+                        <!-- Department Dropdown -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Department</label>
+                            <select th:field="*{departmentId}" class="form-select">
+                                <option value="">-- Select Department --</option>
+                                <option th:each="dept : ${departments}"
+                                        th:value="${dept.id}"
+                                        th:text="${dept.name}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save
+                            </button>
+                            <a th:href="@{/employees}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                    <!-- EDIT FORM -->
+                    <form th:unless="${employee.id == null}"
+                          th:action="@{/employees/update/{id}(id=${employee.id})}"
+                          th:object="${employee}"
+                          method="post">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text"
+                                   th:field="*{name}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'"
+                                   placeholder="e.g. John Doe">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('name')}"
+                                 th:errors="*{name}">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email"
+                                   th:field="*{email}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+                                   placeholder="e.g. john@example.com">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('email')}"
+                                 th:errors="*{email}">
+                            </div>
+                        </div>
+
+                        <!-- Salary -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Salary</label>
+                            <input type="number"
+                                   th:field="*{salary}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('salary')} ? ' is-invalid'"
+                                   placeholder="e.g. 50000">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('salary')}"
+                                 th:errors="*{salary}">
+                            </div>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Role</label>
+                            <select th:field="*{role}"
+                                    class="form-select"
+                                    th:classappend="${#fields.hasErrors('role')} ? ' is-invalid'">
+                                <option value="">-- Select Role --</option>
+                                <option th:each="r : ${roles}"
+                                        th:value="${r}"
+                                        th:text="${r}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Department Dropdown -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Department</label>
+                            <select th:field="*{departmentId}"
+                                    class="form-select">
+                                <option value="">-- Select Department --</option>
+                                <option th:each="dept : ${departments}"
+                                        th:value="${dept.id}"
+                                        th:text="${dept.name}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-pencil-square"></i> Update
+                            </button>
+                            <a th:href="@{/employees}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

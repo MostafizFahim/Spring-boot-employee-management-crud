@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content})}">
+<head>
+    <title>Department Form</title>
+</head>
+<body>
+
+<div th:fragment="content">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0" th:text="${pageTitle}">Department Form</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- ADD FORM -->
+                    <form th:if="${department.id == null}"
+                          th:action="@{/departments/save}"
+                          th:object="${department}"
+                          method="post">
+
+                        <!-- Department Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Department Name</label>
+                            <input type="text"
+                                   th:field="*{name}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'"
+                                   placeholder="e.g. Human Resources">
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('name')}"
+                                 th:errors="*{name}">
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Location</label>
+                            <input type="text"
+                                   th:field="*{location}"
+                                   class="form-control"
+                                   placeholder="e.g. Dhaka">
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save
+                            </button>
+
+                            <a th:href="@{/departments}"
+                               class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                    <!-- EDIT FORM -->
+                    <form th:unless="${department.id == null}"
+                          th:action="@{/departments/update/{id}(id=${department.id})}"
+                          th:object="${department}"
+                          method="post">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <!-- Department Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Department Name</label>
+                            <input type="text"
+                                   th:field="*{name}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'"
+                                   placeholder="e.g. Human Resources">
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('name')}"
+                                 th:errors="*{name}">
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Location</label>
+                            <input type="text"
+                                   th:field="*{location}"
+                                   class="form-control"
+                                   placeholder="e.g. Dhaka">
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-pencil-square"></i> Update
+                            </button>
+
+                            <a th:href="@{/departments}"
+                               class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
